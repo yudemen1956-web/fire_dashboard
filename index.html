@@ -6,29 +6,18 @@
   <title>Fire HD 8 ダッシュボード</title>
   <style>
     :root {
-      --bg: #0f1419;
-      --panel: #182028;
-      --panel-border: #2a3642;
-      --text: #eef3f8;
-      --muted: #93a4b5;
-      --accent: #38bdf8;
-      --memo: #fb923c;
-      --sun: #f87171;
-      --sat: #60a5fa;
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --err: #f87171;
+      --bg: #0f1419; --panel: #182028; --panel-border: #2a3642;
+      --text: #eef3f8; --muted: #93a4b5; --accent: #38bdf8; --memo: #fb923c;
+      --sun: #f87171; --sat: #60a5fa; --ok: #34d399; --warn: #fbbf24; --err: #f87171;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; background: var(--bg); color: var(--text);
-      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-      overflow: hidden;
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; overflow: hidden;
     }
     .dashboard {
       display: grid; grid-template-rows: 1.05fr 1.15fr; gap: 8px;
-      width: 100%; height: 100%; max-width: 1280px; max-height: 800px;
-      margin: 0 auto; padding: 8px;
+      width: 100%; height: 100%; max-width: 1280px; max-height: 800px; margin: 0 auto; padding: 8px;
     }
     .top-row { display: grid; grid-template-columns: 1.08fr 1fr; gap: 8px; min-height: 0; }
     .bottom-row { display: grid; grid-template-columns: 0.92fr 1.28fr 1fr; gap: 8px; min-height: 0; }
@@ -37,101 +26,69 @@
       padding: 10px 12px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
     .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
-    .panel-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .panel-title { font-size: 13px; font-weight: 700; color: var(--muted); }
     button {
       background: #24303c; color: var(--text); border: 1px solid #354555;
       border-radius: 7px; padding: 4px 9px; font-size: 12px; font-family: inherit; cursor: pointer;
     }
-    button:active { background: #334354; }
     button.active { background: #0ea5e9; border-color: #38bdf8; color: #081018; font-weight: 700; }
-
-    /* カレンダー */
     .cal-controls { display: flex; align-items: center; gap: 5px; }
     .cal-month-label { font-size: 17px; font-weight: 700; min-width: 104px; text-align: center; }
     .sync-status { font-size: 10px; padding: 2px 6px; border-radius: 99px; background: #24303c; color: var(--muted); white-space: nowrap; }
-    .sync-status.ok { color: var(--ok); }
-    .sync-status.warn { color: var(--warn); }
-    .sync-status.err { color: var(--err); }
+    .sync-status.ok { color: var(--ok); } .sync-status.warn { color: var(--warn); } .sync-status.err { color: var(--err); }
     .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
     .cal-weekdays { margin-bottom: 3px; flex-shrink: 0; }
     .cal-weekdays div { text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; }
-    .cal-weekdays div:first-child { color: var(--sun); }
-    .cal-weekdays div:last-child { color: var(--sat); }
+    .cal-weekdays div:first-child { color: var(--sun); } .cal-weekdays div:last-child { color: var(--sat); }
     .cal-grid { flex: 1; grid-auto-rows: 1fr; min-height: 0; }
     .cal-cell {
       background: #131a21; border: 1px solid #222e39; border-radius: 6px;
-      padding: 3px 5px; display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; min-height: 0;
+      padding: 3px 5px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; min-height: 0;
     }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-cell.today { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
     .cal-day { font-size: 13px; font-weight: 700; line-height: 1; }
-    .cal-cell.sun .cal-day { color: var(--sun); }
-    .cal-cell.sat .cal-day { color: var(--sat); }
+    .cal-cell.sun .cal-day { color: var(--sun); } .cal-cell.sat .cal-day { color: var(--sat); }
     .cal-dots { display: flex; align-items: center; gap: 3px; min-height: 6px; }
     .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-    .dot.gcal { background: var(--accent); }
-    .dot.memo { background: var(--memo); }
+    .dot.gcal { background: var(--accent); } .dot.memo { background: var(--memo); }
     .cal-legend { display: flex; gap: 10px; font-size: 10px; color: var(--muted); margin-top: 4px; flex-shrink: 0; }
-    .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
-
-    /* 時計 */
-    .clock-panel { align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 6px 10px; }
+    .clock-panel { align-items: center; justify-content: center; text-align: center; gap: 8px; }
     .clock-time-wrap { display: flex; align-items: baseline; justify-content: center; gap: 8px; font-variant-numeric: tabular-nums; width: 100%; }
-    .clock-hm { font-size: clamp(100px, 14.5vw, 178px); font-weight: 700; line-height: 0.92; letter-spacing: -0.02em; }
-    .clock-sec { font-size: clamp(40px, 5.2vw, 68px); color: var(--muted); font-weight: 600; }
-    .clock-date { font-size: clamp(22px, 2.8vw, 34px); font-weight: 600; color: #dbe7f3; line-height: 1.1; }
-
-    /* 天気 */
+    .clock-hm { font-size: clamp(92px, 14vw, 172px); font-weight: 700; line-height: 0.92; }
+    .clock-sec { font-size: clamp(38px, 5vw, 64px); color: var(--muted); font-weight: 600; }
+    .clock-date { font-size: clamp(22px, 2.8vw, 34px); font-weight: 600; color: #dbe7f3; }
     .weather-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 0; }
     .weather-today { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid #24303c; }
-    .weather-badge { font-size: 13px; font-weight: 700; padding: 8px 10px; border-radius: 8px; background: #131a21; border: 1px solid #2a3642; color: #fbbf24; white-space: nowrap; }
-    .weather-temp { font-size: 32px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .weather-badge { font-size: 13px; font-weight: 700; padding: 8px 10px; border-radius: 8px; background: #131a21; border: 1px solid #2a3642; color: #fbbf24; }
+    .weather-temp { font-size: 30px; font-weight: 700; line-height: 1.05; }
     .weather-desc { font-size: 13px; color: #dbe7f3; }
     .weather-sub { font-size: 11px; color: var(--muted); display: flex; gap: 8px; }
     .weather-week { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 4px; }
-    .weather-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 6px; padding: 4px 8px; background: #131a21; border: 1px solid #222e39; border-radius: 7px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-    .weather-day-label { font-weight: 700; color: #dbe7f3; }
-    .weather-row-desc { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .weather-row-temp { font-weight: 700; }
-    .weather-row-temp .low { color: var(--sat); font-weight: 500; }
-
-    /* ニュース */
-    .news-list { list-style: none; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 4px; min-height: 0; }
-    .news-item { flex: 1; display: flex; gap: 7px; align-items: center; padding: 4px 8px; background: #131a21; border: 1px solid #222e39; border-radius: 7px; cursor: pointer; font-size: 12.5px; line-height: 1.25; min-height: 0; overflow: hidden; }
-    .news-item:active { background: #1d2833; }
-    .news-num { color: var(--accent); font-weight: 700; flex-shrink: 0; }
-    .news-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-    /* 株式・為替 */
-    .market-list { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 4px; min-height: 0; }
-    .market-row { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; background: #131a21; border: 1px solid #222e39; border-radius: 7px; font-variant-numeric: tabular-nums; min-height: 0; }
+    .weather-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 6px; padding: 4px 8px; background: #131a21; border: 1px solid #222e39; border-radius: 7px; font-size: 12.5px; }
+    .weather-row-temp .low { color: var(--sat); }
+    .news-list, .market-list { list-style: none; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 4px; min-height: 0; }
+    .news-item, .market-row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 4px 8px; background: #131a21; border: 1px solid #222e39; border-radius: 7px; font-size: 12.5px; min-height: 0; overflow: hidden; }
+    .news-item { justify-content: flex-start; cursor: pointer; }
+    .news-num { color: var(--accent); font-weight: 700; }
     .market-name { font-size: 13px; color: #dbe7f3; font-weight: 600; }
     .market-val-wrap { text-align: right; line-height: 1.15; }
     .market-val { font-size: 14px; font-weight: 700; }
     .market-chg { font-size: 11px; color: var(--muted); }
-    .up { color: var(--ok); }
-    .down { color: var(--err); }
-
-    /* モーダル */
+    .up { color: var(--ok); } .down { color: var(--err); }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; width: 100%; max-width: 580px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; width: 100%; max-width: 560px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--panel-border); }
-    .modal-title { font-size: 17px; font-weight: 700; }
     .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .section-box { background: #131a21; border: 1px solid #222e39; border-radius: 10px; padding: 10px 12px; }
-    .section-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
-    .event-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .event-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; padding: 6px 8px; background: #182028; border-radius: 6px; }
-    .event-time { color: var(--accent); font-weight: 700; font-size: 12px; flex-shrink: 0; min-width: 44px; }
-    .event-title { flex: 1; }
+    .event-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .event-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; background: #182028; border-radius: 6px; }
     .memo-form { display: flex; gap: 8px; margin-top: 8px; }
-    input[type="text"], input[type="url"] { flex: 1; background: #0f1419; color: var(--text); border: 1px solid #354555; border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; }
-    .hint { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    input[type="text"], input[type="url"] { flex: 1; background: #0f1419; color: var(--text); border: 1px solid #354555; border-radius: 8px; padding: 8px 10px; font-size: 14px; }
     .btn-primary { background: #0ea5e9; border-color: #38bdf8; color: #081018; font-weight: 700; }
     .btn-danger { background: #472025; border-color: #7f2f38; color: #fecaca; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -140,18 +97,16 @@
       <section class="panel">
         <div class="panel-header">
           <div class="cal-controls">
-            <button id="prevMonthBtn" aria-label="前月">&lt;</button>
+            <button id="prevMonthBtn">&lt;</button>
             <div class="cal-month-label" id="calMonthLabel"></div>
-            <button id="nextMonthBtn" aria-label="次月">&gt;</button>
+            <button id="nextMonthBtn">&gt;</button>
           </div>
           <div class="cal-controls">
             <span class="sync-status" id="syncStatus">ローカルのみ</span>
             <button id="syncBtn">同期設定</button>
           </div>
         </div>
-        <div class="cal-weekdays">
-          <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
-        </div>
+        <div class="cal-weekdays"><div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div></div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend">
           <span><i class="dot gcal"></i>Google予定</span>
@@ -159,7 +114,6 @@
           <span>※ 日付をタップで詳細</span>
         </div>
       </section>
-
       <section class="panel clock-panel">
         <div class="clock-time-wrap">
           <div class="clock-hm" id="clockHM">--:--</div>
@@ -168,7 +122,6 @@
         <div class="clock-date" id="clockDate"></div>
       </section>
     </div>
-
     <div class="bottom-row">
       <section class="panel">
         <div class="panel-header">
@@ -190,7 +143,6 @@
           <div class="weather-week" id="weatherWeek"></div>
         </div>
       </section>
-
       <section class="panel">
         <div class="panel-header">
           <div class="panel-title">ニュース（タップで詳細）</div>
@@ -198,7 +150,6 @@
         </div>
         <ul class="news-list" id="newsList"></ul>
       </section>
-
       <section class="panel">
         <div class="panel-header">
           <div class="panel-title">株式・為替</div>
@@ -214,20 +165,16 @@
     </div>
   </div>
 
-  <!-- 日付詳細モーダル -->
   <div class="modal-backdrop" id="dateModal">
     <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title" id="dateModalTitle"></div>
-        <button id="closeDateModal">閉じる</button>
-      </div>
+      <div class="modal-header"><div id="dateModalTitle"></div><button id="closeDateModal">閉じる</button></div>
       <div class="modal-body">
         <div class="section-box">
-          <div class="section-label"><i class="dot gcal"></i>Googleカレンダー（読み取り専用）</div>
+          <div>Googleカレンダー（読み取り専用）</div>
           <ul class="event-list" id="gcalEventList"></ul>
         </div>
         <div class="section-box">
-          <div class="section-label"><i class="dot memo"></i>ローカルメモ（この端末に保存）</div>
+          <div>ローカルメモ</div>
           <ul class="event-list" id="memoEventList"></ul>
           <form class="memo-form" id="memoForm">
             <input type="text" id="memoInput" placeholder="メモを入力" />
@@ -238,28 +185,24 @@
     </div>
   </div>
 
-  <!-- 同期設定モーダル（カレンダーGAS ＋ マーケットGAS） -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title">同期設定（GAS）</div>
-        <button id="closeSyncModal">閉じる</button>
-      </div>
+      <div class="modal-header"><div>同期設定（GAS）</div><button id="closeSyncModal">閉じる</button></div>
       <div class="modal-body">
         <div class="section-box">
-          <div class="section-label">Googleカレンダー用 WebアプリURL</div>
-          <input type="url" id="calGasUrlInput" style="width:100%;" placeholder="https://script.google.com/macros/s/.../exec" />
-          <div class="btn-row">
-            <button id="saveCalUrlBtn" class="btn-primary">カレンダー保存・同期</button>
+          <div>Googleカレンダー用 WebアプリURL</div>
+          <input type="url" id="calGasUrlInput" style="width:100%; margin-top:6px;" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button id="saveCalUrlBtn" class="btn-primary">保存・同期</button>
             <button id="clearCalUrlBtn" class="btn-danger">削除</button>
           </div>
         </div>
         <div class="section-box">
-          <div class="section-label">株式・為替用 WebアプリURL（JSON: { items: [{ name, val, chg }] }）</div>
-          <input type="url" id="marketGasUrlInput" style="width:100%;" placeholder="https://script.google.com/macros/s/.../exec" />
-          <p class="hint">※ 未設定または通信エラー時はランダム変動せず、直近キャッシュまたは「—」を表示します。</p>
-          <div class="btn-row">
-            <button id="saveMarketUrlBtn" class="btn-primary">マーケット保存・取得</button>
+          <div>株式・為替用 WebアプリURL</div>
+          <input type="url" id="marketGasUrlInput" style="width:100%; margin-top:6px;" placeholder="https://script.google.com/macros/s/.../exec" />
+          <p class="hint">※ 未設定・エラー時はランダム変動せず直近値または「—」を表示します。</p>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button id="saveMarketUrlBtn" class="btn-primary">保存・取得</button>
             <button id="clearMarketUrlBtn" class="btn-danger">削除</button>
           </div>
         </div>
@@ -267,49 +210,313 @@
     </div>
   </div>
 
-  <!-- ニュース詳細モーダル -->
   <div class="modal-backdrop" id="newsModal">
     <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title" id="newsModalTitle"></div>
-        <button id="closeNewsModal">閉じる</button>
-      </div>
-      <div class="modal-body">
-        <p id="newsModalBody" style="font-size:15px; line-height:1.6; color:#dbe7f3;"></p>
-      </div>
+      <div class="modal-header"><div id="newsModalTitle"></div><button id="closeNewsModal">閉じる</button></div>
+      <div class="modal-body"><p id="newsModalBody" style="line-height:1.6;"></p></div>
     </div>
   </div>
 
   <script>
-    // 初期設定定数（必要に応じて直接記入可。画面の「同期設定」からも保存可能）
-    const DEFAULT_CAL_GAS_URL = '';
-    const DEFAULT_MARKET_GAS_URL = '';
+    (function () {
+      var STORAGE_MEMOS = 'dashboard_local_memos_v1';
+      var STORAGE_CAL = 'dashboard_gas_url_v1';
+      var STORAGE_MKT = 'dashboard_market_gas_url_v1';
+      var STORAGE_MKT_CACHE = 'dashboard_market_cache_v1';
+      var SYMBOLS = ['日経平均', 'S&P 500', 'ナスダック', 'STOXX 600', 'ドル / 円'];
+      var WEEKDAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
+      var NEWS = [
+        { title: '年末年始の高速道路、下り線を中心に混雑見込み', body: '帰省ピークに合わせ、早めの出発と最新交通情報の確認が呼びかけられています。' },
+        { title: '東京株式市場、年末の持ち高調整で方向感を探る展開', body: '売買代金は落ち着きつつあり、海外市場の動向が注視されています。' },
+        { title: '室内暖房の効率を高めるサーキュレーター活用術', body: '天井付近にたまる暖気を循環させることで設定温度を抑えやすくなります。' },
+        { title: '近畿地方の初日の出、太平洋側中心に観測期待', body: '冬型の気圧配置が緩み、晴天域が広がる見通しです。' },
+        { title: '端末セキュリティ点検：OS更新とパスキー確認', body: 'ブラウザやOSを最新化し、認証設定を見直すことが推奨されています。' }
+      ];
 
-    const STORAGE_KEY_MEMOS = 'dashboard_local_memos_v1';
-    const STORAGE_KEY_CAL_URL = 'dashboard_gas_url_v1';
-    const STORAGE_KEY_MARKET_URL = 'dashboard_market_gas_url_v1';
-    const STORAGE_KEY_MARKET_CACHE = 'dashboard_market_cache_v1';
+      var viewDate = new Date();
+      var selectedKey = null;
+      var gcalByDate = {};
+      var memos = loadJson(STORAGE_MEMOS, {});
+      var marketItems = loadJson(STORAGE_MKT_CACHE, []);
+      var marketTimer = null;
 
-    const MARKET_SYMBOLS = ['日経平均', 'S&P 500', 'ナスダック', 'STOXX 600', 'ドル / 円'];
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function dateKey(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+      function loadJson(k, fb) {
+        try { var v = JSON.parse(localStorage.getItem(k)); return v ? v : fb; } catch (e) { return fb; }
+      }
+      function setBadge(id, text, cls) {
+        var el = document.getElementById(id);
+        el.textContent = text;
+        el.className = 'sync-status' + (cls ? ' ' + cls : '');
+      }
 
-    let viewDate = new Date();
-    let selectedDateKey = null;
-    let gcalEventsByDate = {};
-    let localMemos = loadJson(STORAGE_KEY_MEMOS, {});
-    let marketItems = loadMarketCache();
-    let marketMode = 'manual';
-    let marketTimer = null;
+      function updateClock() {
+        var now = new Date();
+        document.getElementById('clockHM').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+        document.getElementById('clockSec').textContent = pad2(now.getSeconds());
+        var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+        var r = y - 2018;
+        var era = r === 1 ? '令和元年' : '令和' + r + '年';
+        document.getElementById('clockDate').textContent = era + m + '月' + d + '日 ' + WEEKDAYS[now.getDay()];
+      }
 
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function toDateKey(y, m, d) { return `${y}-${pad2(m)}-${pad2(d)}`; } function loadJson(key, fallback) { try { return JSON.parse(localStorage.getItem(key) \vert{}\vert{} 'null') ?? fallback; } catch { return fallback; } } function getCalGasUrl() { return (localStorage.getItem(STORAGE_KEY_CAL_URL) \vert{}\vert{} '').trim() \vert{}\vert{} DEFAULT_CAL_GAS_URL.trim(); } function getMarketGasUrl() { return (localStorage.getItem(STORAGE_KEY_MARKET_URL) \vert{}\vert{} '').trim() \vert{}\vert{} DEFAULT_MARKET_GAS_URL.trim(); } function setBadge(id, text, type = '') { const el = document.getElementById(id); el.textContent = text; el.className = 'sync-status' + (type ? ` ${type}` : '');
-    }
+      function renderCalendar() {
+        var y = viewDate.getFullYear(), m = viewDate.getMonth() + 1;
+        document.getElementById('calMonthLabel').textContent = y + '年 ' + m + '月';
+        var grid = document.getElementById('calGrid');
+        grid.innerHTML = '';
+        var first = new Date(y, m - 1, 1).getDay();
+        var days = new Date(y, m, 0).getDate();
+        var now = new Date();
+        var todayKey = dateKey(now.getFullYear(), now.getMonth() + 1, now.getDate());
 
-    // 時計・和暦
-    const WEEKDAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clockHM').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-      document.getElementById('clockSec').textContent = pad2(now.getSeconds());
-      const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate(), w = WEEKDAYS[now.getDay()];
-      const r = y - 2018;
-      const era = r === 1 ? '令和元年' : `令和${r}年`; document.getElementById('clockDate').textContent = `${era}${m}月${d}日 ${w}`; }  // Googleカレンダー（GAS中継・読み取り専用） async function fetchGoogleCalendarEvents(year, month) { const url = getCalGasUrl(); if (!url) { gcalEventsByDate = {}; setBadge('syncStatus', 'ローカルのみ', ''); renderCalendar(); return; } setBadge('syncStatus', '同期中...', 'warn'); try { const sep = url.includes('?') ? '&' : '?'; const res = await fetch(`${url}${sep}year=${
+        for (var i = 0; i < first; i++) {
+          var emp = document.createElement('div');
+          emp.className = 'cal-cell empty';
+          grid.appendChild(emp);
+        }
+        for (var d = 1; d <= days; d++) {
+          (function (day) {
+            var dow = (first + day - 1) % 7;
+            var key = dateKey(y, m, day);
+            var cell = document.createElement('div');
+            cell.className = 'cal-cell' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + (key === todayKey ? ' today' : '');
+            var dayEl = document.createElement('div');
+            dayEl.className = 'cal-day';
+            dayEl.textContent = day;
+            var dots = document.createElement('div');
+            dots.className = 'cal-dots';
+            if (gcalByDate[key] && gcalByDate[key].length) {
+              var g = document.createElement('span'); g.className = 'dot gcal'; dots.appendChild(g);
+            }
+            if (memos[key] && memos[key].length) {
+              var md = document.createElement('span'); md.className = 'dot memo'; dots.appendChild(md);
+            }
+            cell.appendChild(dayEl); cell.appendChild(dots);
+            cell.onclick = function () { openDateModal(key, y, m, day); };
+            grid.appendChild(cell);
+          })(d);
+        }
+      }
+
+      function openDateModal(key, y, m, d) {
+        selectedKey = key;
+        document.getElementById('dateModalTitle').textContent = y + '年' + m + '月' + d + '日';
+        renderModalLists(key);
+        document.getElementById('dateModal').className = 'modal-backdrop open';
+      }
+
+      function renderModalLists(key) {
+        var gList = document.getElementById('gcalEventList');
+        gList.innerHTML = '';
+        var gEv = gcalByDate[key] || [];
+        if (!gEv.length) {
+          gList.innerHTML = '<li class="hint">予定はありません。</li>';
+        } else {
+          for (var i = 0; i < gEv.length; i++) {
+            var li = document.createElement('li'); li.className = 'event-item';
+            li.textContent = (gEv[i].time || '終日') + ' ' + (gEv[i].title || '');
+            gList.appendChild(li);
+          }
+        }
+        var mList = document.getElementById('memoEventList');
+        mList.innerHTML = '';
+        var list = memos[key] || [];
+        if (!list.length) {
+          mList.innerHTML = '<li class="hint">メモはありません。</li>';
+        } else {
+          for (var j = 0; j < list.length; j++) {
+            (function (idx) {
+              var li = document.createElement('li'); li.className = 'event-item';
+              var sp = document.createElement('span'); sp.textContent = list[idx];
+              var btn = document.createElement('button'); btn.textContent = '削除'; btn.className = 'btn-danger';
+              btn.onclick = function () {
+                memos[key].splice(idx, 1);
+                if (!memos[key].length) delete memos[key];
+                localStorage.setItem(STORAGE_MEMOS, JSON.stringify(memos));
+                renderModalLists(key); renderCalendar();
+              };
+              li.appendChild(sp); li.appendChild(btn); mList.appendChild(li);
+            })(j);
+          }
+        }
+      }
+
+      function weatherText(code) {
+        if (code === 0) return ['快晴', '快晴'];
+        if (code <= 2) return ['晴/曇', '晴れ時々くもり'];
+        if (code === 3) return ['曇り', 'くもり'];
+        if (code >= 61 && code <= 67) return ['雨', '雨'];
+        return ['変化', '変わりやすい天気'];
+      }
+
+      function renderWeatherFallback() {
+        document.getElementById('todayBadge').textContent = '晴/曇';
+        document.getElementById('todayTemp').textContent = '12℃';
+        document.getElementById('todayDesc').textContent = '晴れ時々くもり（参考値）';
+        document.getElementById('todayRange').textContent = '最高 13℃ / 最低 4℃';
+        document.getElementById('todayPop').textContent = '降水 20%';
+        var rows = [['明日', '晴れ', '11℃', '3℃'], ['3日後', '晴れのち曇', '10℃', '2℃'], ['4日後', '晴れ', '9℃', '1℃']];
+        var wrap = document.getElementById('weatherWeek'); wrap.innerHTML = '';
+        for (var i = 0; i < rows.length; i++) {
+          var r = document.createElement('div'); r.className = 'weather-row';
+          r.innerHTML = '<span>' + rows[i][0] + '</span><span>' + rows[i][1] + '</span><span>' + rows[i][2] + ' / <span class="low">' + rows[i][3] + '</span></span>';
+          wrap.appendChild(r);
+        }
+      }
+
+      function fetchWeather() {
+        setBadge('weatherStatus', '取得中', 'warn');
+        var url = 'https://api.open-meteo.com/v1/forecast?latitude=34.803&longitude=135.344&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=4';
+        fetch(url).then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+          .then(function (data) {
+            var info = weatherText(data.current ? data.current.weather_code : 1);
+            document.getElementById('todayBadge').textContent = info[0];
+            document.getElementById('todayTemp').textContent = Math.round(data.current.temperature_2m) + '℃';
+            document.getElementById('todayDesc').textContent = info[1];
+            document.getElementById('todayRange').textContent = '最高 ' + Math.round(data.daily.temperature_2m_max[0]) + '℃ / 最低 ' + Math.round(data.daily.temperature_2m_min[0]) + '℃';
+            var pop = (data.daily.precipitation_probability_max && data.daily.precipitation_probability_max[0] != null) ? data.daily.precipitation_probability_max[0] : '--';
+            document.getElementById('todayPop').textContent = '降水 ' + pop + '%';
+            var wrap = document.getElementById('weatherWeek'); wrap.innerHTML = '';
+            for (var i = 1; i <= 3; i++) {
+              var dt = new Date(data.daily.time[i] + 'T00:00:00');
+              var lbl = i === 1 ? '明日' : (dt.getMonth() + 1) + '/' + dt.getDate();
+              var wInfo = weatherText(data.daily.weather_code[i]);
+              var row = document.createElement('div'); row.className = 'weather-row';
+              row.innerHTML = '<span>' + lbl + '</span><span>' + wInfo[1] + '</span><span>' + Math.round(data.daily.temperature_2m_max[i]) + '℃ / <span class="low">' + Math.round(data.daily.temperature_2m_min[i]) + '℃</span></span>';
+              wrap.appendChild(row);
+            }
+            setBadge('weatherStatus', '更新済', 'ok');
+          })
+          .catch(function () { renderWeatherFallback(); setBadge('weatherStatus', '参考値', 'err'); });
+      }
+
+      function renderNews() {
+        var list = document.getElementById('newsList'); list.innerHTML = '';
+        for (var i = 0; i < NEWS.length; i++) {
+          (function (item, idx) {
+            var li = document.createElement('li'); li.className = 'news-item';
+            li.textContent = (idx + 1) + '. ' + item.title;
+            li.onclick = function () {
+              document.getElementById('newsModalTitle').textContent = item.title;
+              document.getElementById('newsModalBody').textContent = item.body;
+              document.getElementById('newsModal').className = 'modal-backdrop open';
+            };
+            list.appendChild(li);
+          })(NEWS[i], i);
+        }
+      }
+
+      function renderMarket() {
+        var wrap = document.getElementById('marketList'); wrap.innerHTML = '';
+        for (var i = 0; i < SYMBOLS.length; i++) {
+          var sym = SYMBOLS[i], found = null;
+          for (var j = 0; j < marketItems.length; j++) {
+            if (marketItems[j].name === sym) { found = marketItems[j]; break; }
+          }
+          var valText = (found && typeof found.val === 'number')
+            ? found.val.toLocaleString('ja-JP', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (sym === 'ドル / 円' ? '円' : '')
+            : '—';
+          var chgText = '未取得', chgCls = '';
+          if (found && typeof found.chg === 'number') {
+            chgText = (found.chg >= 0 ? '+' : '') + found.chg.toFixed(2);
+            chgCls = found.chg >= 0 ? 'up' : 'down';
+          }
+          var row = document.createElement('div'); row.className = 'market-row';
+          row.innerHTML = '<span class="market-name">' + sym + '</span><span class="market-val-wrap"><div class="market-val">' + valText + '</div><div class="market-chg ' + chgCls + '">' + chgText + '</div></span>';
+          wrap.appendChild(row);
+        }
+      }
+
+      function fetchMarket() {
+        var url = (localStorage.getItem(STORAGE_MKT) || '').trim();
+        if (!url) { setBadge('marketStatus', '未設定', ''); renderMarket(); return; }
+        setBadge('marketStatus', '取得中', 'warn');
+        fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 'type=market')
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (d) {
+            if (d && d.items && d.items.length) {
+              marketItems = d.items;
+              localStorage.setItem(STORAGE_MKT_CACHE, JSON.stringify(marketItems));
+            }
+            setBadge('marketStatus', '更新済', 'ok'); renderMarket();
+          })
+          .catch(function () { setBadge('marketStatus', '取得エラー', 'err'); renderMarket(); });
+      }
+
+      function fetchCalendar() {
+        var url = (localStorage.getItem(STORAGE_CAL) || '').trim();
+        if (!url) { setBadge('syncStatus', 'ローカルのみ', ''); gcalByDate = {}; renderCalendar(); return; }
+        setBadge('syncStatus', '同期中...', 'warn');
+        var y = viewDate.getFullYear(), m = viewDate.getMonth() + 1;
+        fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 'year=' + y + '&month=' + m)
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (d) {
+            var g = {};
+            if (d && d.events) {
+              for (var i = 0; i < d.events.length; i++) {
+                var ev = d.events[i]; if (!ev || !ev.date) continue;
+                if (!g[ev.date]) g[ev.date] = [];
+                g[ev.date].push(ev);
+              }
+            }
+            gcalByDate = g; setBadge('syncStatus', '同期済', 'ok'); renderCalendar();
+          })
+          .catch(function () { setBadge('syncStatus', '同期エラー', 'err'); renderCalendar(); });
+      }
+
+      document.getElementById('prevMonthBtn').onclick = function () { viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1); renderCalendar(); fetchCalendar(); };
+      document.getElementById('nextMonthBtn').onclick = function () { viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1); renderCalendar(); fetchCalendar(); };
+      document.getElementById('closeDateModal').onclick = function () { document.getElementById('dateModal').className = 'modal-backdrop'; };
+      document.getElementById('closeNewsModal').onclick = function () { document.getElementById('newsModal').className = 'modal-backdrop'; };
+      document.getElementById('refreshNewsBtn').onclick = renderNews;
+      document.getElementById('refreshMarketBtn').onclick = fetchMarket;
+      document.getElementById('modeManualBtn').onclick = function () {
+        if (marketTimer) { clearInterval(marketTimer); marketTimer = null; }
+        document.getElementById('modeManualBtn').className = 'active';
+        document.getElementById('modeAutoBtn').className = '';
+      };
+      document.getElementById('modeAutoBtn').onclick = function () {
+        if (marketTimer) clearInterval(marketTimer);
+        document.getElementById('modeAutoBtn').className = 'active';
+        document.getElementById('modeManualBtn').className = '';
+        fetchMarket();
+        marketTimer = setInterval(fetchMarket, 300000);
+      };
+      document.getElementById('syncBtn').onclick = function () {
+        document.getElementById('calGasUrlInput').value = localStorage.getItem(STORAGE_CAL) || '';
+        document.getElementById('marketGasUrlInput').value = localStorage.getItem(STORAGE_MKT) || '';
+        document.getElementById('syncModal').className = 'modal-backdrop open';
+      };
+      document.getElementById('closeSyncModal').onclick = function () { document.getElementById('syncModal').className = 'modal-backdrop'; };
+      document.getElementById('saveCalUrlBtn').onclick = function () {
+        localStorage.setItem(STORAGE_CAL, document.getElementById('calGasUrlInput').value.trim());
+        document.getElementById('syncModal').className = 'modal-backdrop'; fetchCalendar();
+      };
+      document.getElementById('clearCalUrlBtn').onclick = function () {
+        localStorage.removeItem(STORAGE_CAL); document.getElementById('calGasUrlInput').value = ''; fetchCalendar();
+      };
+      document.getElementById('saveMarketUrlBtn').onclick = function () {
+        localStorage.setItem(STORAGE_MKT, document.getElementById('marketGasUrlInput').value.trim());
+        document.getElementById('syncModal').className = 'modal-backdrop'; fetchMarket();
+      };
+      document.getElementById('clearMarketUrlBtn').onclick = function () {
+        localStorage.removeItem(STORAGE_MKT); document.getElementById('marketGasUrlInput').value = ''; fetchMarket();
+      };
+      document.getElementById('memoForm').onsubmit = function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('memoInput'); var v = inp.value.trim();
+        if (!v || !selectedKey) return;
+        if (!memos[selectedKey]) memos[selectedKey] = [];
+        memos[selectedKey].push(v);
+        localStorage.setItem(STORAGE_MEMOS, JSON.stringify(memos));
+        inp.value = ''; renderModalLists(selectedKey); renderCalendar();
+      };
+
+      updateClock(); setInterval(updateClock, 1000);
+      renderCalendar(); renderNews(); renderMarket(); fetchWeather(); fetchCalendar();
+    })();
+  </script>
+</body>
+</html>
